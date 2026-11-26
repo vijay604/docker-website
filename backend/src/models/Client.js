@@ -1,0 +1,40 @@
+const mongoose = require('mongoose');
+
+const clientSchema = new mongoose.Schema(
+  {
+    fullName: {
+      type: String,
+      required: [true, 'Full name is required'],
+      trim: true,
+      maxlength: [120, 'Full name cannot exceed 120 characters'],
+    },
+    email: {
+      type: String,
+      required: [true, 'Email is required'],
+      unique: true,
+      lowercase: true,
+      trim: true,
+      match: [/^\S+@\S+\.\S+$/, 'Please provide a valid email address'],
+    },
+    phone: {
+      type: String,
+      required: [true, 'Phone number is required'],
+      trim: true,
+      maxlength: [25, 'Phone number cannot exceed 25 characters'],
+    },
+    notes: {
+      type: String,
+      trim: true,
+      default: '',
+      maxlength: [1000, 'Notes cannot exceed 1000 characters'],
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+clientSchema.index({ fullName: 1 });
+clientSchema.index({ phone: 1 });
+
+module.exports = mongoose.model('Client', clientSchema);
